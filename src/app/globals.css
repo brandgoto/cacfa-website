@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens recovered from the original Flatsome child theme settings
+ * (theme_mods_cacfa-child): primary #c59e7f, overlay #5c0015, content #fffdf1,
+ * footer #000000. Text tokens are tuned for WCAG AA contrast.
+ */
+@theme {
+  --color-burgundy: #5c0015;
+  --color-burgundy-deep: #3d000e;
+  --color-burgundy-soft: #7a1a2c;
+  --color-tan: #c59e7f;
+  --color-tan-light: #e8d6c6;
+  --color-tan-deep: #7f573a;
+  --color-cream: #fffdf1;
+  --color-parchment: #f7f0e1;
+  --color-ink: #1d1412;
+  --color-ink-soft: #4a3d38;
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-tan-light);
+  color: var(--color-burgundy-deep);
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@utility ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  &::before,
+  &::after {
+    content: "";
+    height: 1px;
+    width: 2rem;
+    background: currentColor;
+    opacity: 0.6;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
